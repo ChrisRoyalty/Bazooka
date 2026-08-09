@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sea-200: #c3ddcb;
+  --color-sea-300: #a6cdb2;
+  --color-sea-400: #82b996;
+  --color-sea-500: #68a27a;
+  --color-sea-600: #548564;
+  --color-sea-700: #42684f;
+
+  --color-ink-700: #1a352a;
+  --color-ink-800: #12271f;
+  --color-ink-900: #0b1b15;
+  --color-ink-950: #07140f;
+
+  --color-steel-100: #f3f6f4;
+  --color-steel-200: #e3e9e5;
+  --color-steel-300: #c7d2cb;
+  --color-steel-400: #9aa9a0;
+  --color-steel-500: #76867c;
+  --color-steel-600: #58665d;
+  --color-steel-700: #3e4a43;
+  --color-steel-800: #2a332e;
+  --color-steel-900: #1b211e;
+
+  --font-display: var(--font-barlow);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink-950);
+  color: var(--color-steel-200);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-sea-500);
+  color: var(--color-ink-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sea-400);
+  outline-offset: 3px;
+}
+
+@layer utilities {
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(104, 162, 122, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(104, 162, 122, 0.09) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 42s linear infinite;
+  }
+
+  .ticker-fade {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 6%,
+      black 94%,
+      transparent
+    );
+  }
+
+  .spec-frame {
+    position: relative;
+  }
+
+  .spec-frame::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 24px;
+    height: 24px;
+    border-top: 2px solid var(--color-sea-500);
+    border-left: 2px solid var(--color-sea-500);
+  }
+
+  .spec-frame::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-bottom: 2px solid var(--color-sea-500);
+    border-right: 2px solid var(--color-sea-500);
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
